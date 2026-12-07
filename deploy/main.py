@@ -100,9 +100,9 @@ if __name__ == '__main__':
         shutil.copytree(paths.origin.root_dir, paths.temp.root_dir)
 
         # merge cheat sources
-        merge_directory(
-            os.path.join(paths.temp.get_initialize_path(game_type), os.path.basename(paths.temp.get_cheat_source_path())),
-            paths.temp.get_cheat_source_path())
+        game_cheat_dir = os.path.join(paths.temp.get_initialize_path(game_type), paths.temp.cheat_dir)
+        if os.path.isdir(game_cheat_dir):
+            merge_directory(game_cheat_dir,paths.temp.get_cheat_source_path)
 
         # copy js
         shutil.copytree(
@@ -113,7 +113,8 @@ if __name__ == '__main__':
         shutil.rmtree(paths.temp.get_initialize_path())
 
         # compress to zip file
-        shutil.rmtree(os.path.join(paths.temp.root_dir, '.idea'))
+        # 'Why on earth would there be an .idea folder in here?' from apokryphal
+        # shutil.rmtree(os.path.join(paths.temp.root_dir, '.idea'))
         create_cheat_version_file(args.version, paths)
         shutil.make_archive(paths.get_output_file_path(game_type, args.version), 'gztar', paths.temp.root_dir)
 
