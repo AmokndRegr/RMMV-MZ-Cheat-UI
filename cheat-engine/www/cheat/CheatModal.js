@@ -11,6 +11,7 @@ import TeleportPanel from './panels/TeleportPanel.js'
 import MapEventPanel from './panels/MapEventPanel.js'
 import ShortcutPanel from './panels/ShortcutPanel.js'
 import TranslateSettingsPanel from './panels/TranslateSettingsPanel.js'
+import CheatScrollButtons from './components/CheatScrollButtons.js'
 
 export default {
     name: 'CheatModal',
@@ -28,7 +29,8 @@ export default {
         TeleportPanel,
         MapEventPanel,
         ShortcutPanel,
-        TranslateSettingsPanel
+        TranslateSettingsPanel,
+        CheatScrollButtons
     },
 
     // default  width="700" height="400"
@@ -37,14 +39,12 @@ export default {
 <v-card 
     dark
     class="z-index-cheat-0"
-    width="80vw"
+    :width="isMapEventPanel ? '95vw' : '80vw'"
     height="90vh"
-    style="max-width: 775px; max-height: 550px;">
-    <v-row 
-        class="fill-height ma-0 pa-0">
-        <div
-            :style="'width: ' + navWidth + 'px;'"
-            class="fill-height d-inline pa-2 overflow-y-auto hide-scrollbar">
+    :style="{ maxWidth: isMapEventPanel ? '1120px' : '775px', maxHeight: '550px' }">
+    <div class="cheat-modal-frame">
+      <div class="cheat-modal-layout">
+        <div class="cheat-modal-nav pa-2 hide-scrollbar">
             <v-treeview
                 :active.sync="navTreeModel"
                 transition
@@ -63,12 +63,12 @@ export default {
             </v-treeview>
         </div>
         <v-divider vertical></v-divider>
-        <div
-            :style="'width: calc(100% - ' + navWidth + 'px - 1px);'"
-            class="fill-height d-inline pa-2 overflow-y-auto hide-scrollbar">
+        <div class="cheat-modal-content pa-2 hide-scrollbar">
             <component :is="currentComponentName"></component>
         </div>
-    </v-row>
+      </div>
+      <cheat-scroll-buttons></cheat-scroll-buttons>
+    </div>
 </v-card>
     `,
 
@@ -85,8 +85,6 @@ export default {
 
     data () {
       return {
-          navWidth: 150,
-
           navTreeModel: undefined,
 
           navTreeItems: [
@@ -177,6 +175,9 @@ export default {
     },
 
     computed: {
+        isMapEventPanel () {
+            return this.currentComponentName === 'map-event-panel'
+        },
         componentNameToNavItem () {
             const ret = {}
             this.iterateLeaf(this.navTreeItems, item => {

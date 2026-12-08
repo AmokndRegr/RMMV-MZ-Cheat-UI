@@ -7,7 +7,7 @@ export default {
 
     template: `
 <v-card flat class="ma-0 pa-0">
-    <v-data-table
+    <cheat-data-table
         v-if="tableHeaders"
         denses
         :headers="tableHeaders"
@@ -61,7 +61,7 @@ export default {
                 @change="onItemChange(item)">
             </v-switch>
         </template>
-    </v-data-table>
+    </cheat-data-table>
     
     <v-tooltip
         bottom>

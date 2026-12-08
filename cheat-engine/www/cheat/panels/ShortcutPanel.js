@@ -66,7 +66,7 @@ export default {
             </template>
         </v-tooltip>
     </v-card-text>
-    <v-data-table
+    <cheat-data-table
         class="mt-2"
         denses
         single-expand
@@ -145,7 +145,7 @@ export default {
                 </v-card>
             </td>
         </template>
-    </v-data-table>
+    </cheat-data-table>
 </v-card>
     `,
 

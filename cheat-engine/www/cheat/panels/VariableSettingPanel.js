@@ -5,7 +5,7 @@ export default {
 
     template: `
 <v-card flat class="ma-0 pa-0">
-    <v-data-table
+    <cheat-data-table
         v-if="tableHeaders"
         denses
         :headers="tableHeaders"
@@ -56,7 +56,7 @@ export default {
                 @focus="$event.target.select()">
             </v-text-field>
         </template>
-    </v-data-table>
+    </cheat-data-table>
     
     <v-tooltip
         bottom>

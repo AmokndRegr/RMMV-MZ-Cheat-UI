@@ -39,7 +39,7 @@ export default {
     </v-text-field>
 
     <v-card-subtitle class="ma-0 pa-0 mt-5">搜索保存的位置</v-card-subtitle>
-    <v-data-table
+    <cheat-data-table
         v-if="tableHeaders"
         class="mt-2"
         denses
@@ -101,7 +101,7 @@ export default {
                 </template>
             </v-tooltip>
         </template>
-    </v-data-table>
+    </cheat-data-table>
     
     <v-tooltip
         bottom>

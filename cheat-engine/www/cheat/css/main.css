@@ -3,6 +3,100 @@ body::-webkit-scrollbar {
     display: none;
 }
 
+#rpgt-cheat-root {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#rpgt-cheat-root .v-application {
+    background: transparent;
+}
+
+#rpgt-cheat-root #cheat-modal,
+#rpgt-cheat-root .v-dialog,
+#rpgt-cheat-root .v-menu__content,
+#rpgt-cheat-root .v-overlay--active,
+#rpgt-cheat-root .v-snack__wrapper {
+    pointer-events: auto;
+}
+
+.cheat-modal-frame {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.cheat-modal-layout {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.cheat-scroll-buttons {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    padding: 2px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#rpgt-cheat-root .v-menu__content.cheat-dropdown-fitted {
+    max-height: var(--cheat-dropdown-height, none) !important;
+}
+
+#rpgt-cheat-root .v-menu__content.cheat-dropdown-fitted[style*="--cheat-dropdown-top:"] {
+    top: var(--cheat-dropdown-top) !important;
+}
+
+.cheat-dropdown-scroll {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    background: #292929;
+    color: #fff;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cheat-dropdown-scroll[hidden] {
+    display: none;
+}
+
+.cheat-dropdown-scroll button {
+    width: 40px;
+    height: 36px;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.cheat-dropdown-scroll button:disabled {
+    opacity: 0.4;
+}
+
+.cheat-modal-nav {
+    flex: 0 0 auto;
+    width: 150px;
+    max-width: 40%;
+}
+
+.cheat-modal-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    #cheat-modal {
+        width: 100% !important;
+    }
+}
+
 .hide-scrollbar::-webkit-scrollbar {
     width: 0 !important;
     height: 0 !important;
@@ -23,6 +117,12 @@ body::-webkit-scrollbar {
 .opaque-on-mouseover:hover {
     transition: opacity 0.3s;
     opacity: 1;
+}
+
+@media (hover: none) {
+    .opaque-on-mouseover {
+        opacity: 1;
+    }
 }
 
 .x-small-field .v-input__control {
@@ -89,3 +189,110 @@ body::-webkit-scrollbar {
 /*.x-small-field .v-text-field__slot .v-label--active {*/
 /*    top: 16px;*/
 /*}*/
+
+.map-event-panel {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.map-event-columns {
+    display: grid;
+    grid-template-columns: minmax(144px, 1fr) minmax(144px, 1fr) minmax(224px, 2fr);
+    grid-gap: 12px;
+    min-width: 536px;
+    padding: 2px;
+}
+
+.map-event-list,
+.map-event-details {
+    min-width: 0;
+}
+
+.map-event-list .v-data-table table {
+    table-layout: fixed;
+}
+
+.map-event-list .v-data-table table th,
+.map-event-list .v-data-table table td {
+    padding: 0 6px !important;
+}
+
+.map-event-list tr {
+    cursor: pointer;
+}
+
+.map-event-list .map-event-selected-row {
+    background-color: rgba(33, 150, 243, 0.28) !important;
+}
+
+.map-event-row-name {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.map-event-pagination,
+.map-event-condition,
+.map-event-preview-settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.map-event-pagination {
+    margin-top: 6px;
+    white-space: nowrap;
+}
+
+.map-event-pagination .v-input {
+    flex: 0 0 52px;
+}
+
+.cheat-page-jump {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+
+.cheat-page-jump input {
+    width: 3.5em;
+    padding: 3px;
+    margin-right: 4px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    text-align: center;
+    color: inherit;
+}
+
+.cheat-page-jump .v-btn {
+    min-width: 0 !important;
+    margin-left: 2px;
+    padding: 0 4px !important;
+}
+
+.map-event-list .cheat-page-jump {
+    margin-top: 4px;
+}
+
+.map-event-variable,
+.map-event-interval {
+    max-width: 100px;
+    margin-left: 6px;
+}
+
+.map-event-commands {
+    list-style: none;
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+}
+
+.map-event-commands li {
+    padding: 2px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}

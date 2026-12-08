@@ -37,7 +37,7 @@ export default {
         </v-col>
     </v-row>
 
-    <v-data-table
+    <cheat-data-table
         v-if="tableHeaders"
         class="mt-2"
         denses
@@ -85,7 +85,7 @@ export default {
                 </template>
             </v-tooltip>
         </template>
-    </v-data-table>
+    </cheat-data-table>
 </v-card>
     `,
 

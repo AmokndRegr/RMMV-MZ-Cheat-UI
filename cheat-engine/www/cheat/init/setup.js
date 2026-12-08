@@ -7,6 +7,9 @@ import '../libs/vue.js'
 import '../libs/vuetify.js'
 
 import MainComponent from '../MainComponent.js'
+import CheatDataTable from '../components/CheatDataTable.js'
+
+Vue.component(CheatDataTable.name, CheatDataTable)
 
 // initialize vue
 new Vue({
@@ -16,4 +19,4 @@ new Vue({
         }
     }),
     components: { MainComponent }
-}).$mount('#app')
+}).$mount('#rpgt-cheat-root')

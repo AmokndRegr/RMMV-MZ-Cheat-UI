@@ -3,10 +3,10 @@ export default {
 
     template: `
 <div>
-    <v-data-table
+    <cheat-data-table
         v-if="tableHeaders"
         dense
-        hide-default-footer
+        footer-on-overflow
         :headers="tableHeaders"
         :items="editingItems">
         <template
@@ -47,7 +47,7 @@ export default {
             </v-text-field>
             <span class="caption">/ {{item.mp.mmp}}</span>
         </template>
-    </v-data-table>
+    </cheat-data-table>
 </div>
     `,
 
