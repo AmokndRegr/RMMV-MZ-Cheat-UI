@@ -7,7 +7,7 @@ import {ShortcutMap} from './ShortcutHelper.js'
 // default shortcut settings
 const defaultShortcutSettings = {
     toggleCheatModal: {
-        shortcut: 'ctrl c'
+        shortcut: 'c'
     },
 
     toggleCheatModalToSaveLocationComponent: {
