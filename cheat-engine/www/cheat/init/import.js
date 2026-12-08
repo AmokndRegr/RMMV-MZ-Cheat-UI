@@ -3,10 +3,18 @@ function validateNwjsVersion () {
         return true
     }
 
-    const nwjsVersion = process.versions['node-webkit']
+    const nwjsVersion = process.versions && process.versions['node-webkit']
     const minRequiredNwjsVersion = '0.26.4'
+    const version = typeof nwjsVersion === 'string' &&
+        /^(\d+)\.(\d+)(?:\.(\d+))?(?:-([\w.-]+))?(?:\+[\w.-]+)?$/.exec(nwjsVersion)
+    if (!version) return true
 
-    if (nwjsVersion < minRequiredNwjsVersion) {
+    const installed = version.slice(1, 4).map(part => Number(part || 0))
+    const minimum = minRequiredNwjsVersion.split('.').map(Number)
+    const firstDifference = installed.findIndex((part, index) => part !== minimum[index])
+    const isTooOld = firstDifference === -1 ? Boolean(version[4]) : installed[firstDifference] < minimum[firstDifference]
+
+    if (isTooOld) {
         let msg = ''
         let docsUrl = ''
 
